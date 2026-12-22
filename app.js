@@ -347,11 +347,11 @@
     toast(SomaticAudio.isMuted() ? "🔇 Zvuky ztišeny" : "🔊 Zvuky zapnuty");
   });
 
-  // --- TAB 1: BIG 36-EMOTION WHEEL + CHECK-IN ---
+  // --- TAB 1: BIG 48-EMOTION WHEEL (8x6) + CHECK-IN ---
   const WHEEL = [
     {
       key: "angry", label: "Vztek", color: "#ef4444", outer: "#b91c1c", mood: 4,
-      subs: ["Podrážděnost", "Frustrace", "Zlost", "Bezradný vztek", "Křivda", "Vzdor"],
+      subs: ["Podrážděnost", "Frustrace", "Zlost", "Bezradnost", "Křivda", "Vzdor"],
       bodyPrompt: "Všimni si na 5 vteřin: není tam zaťatá čelist, sevřené pěsti, horko v obličeji nebo tvrdý hrudník?",
       actions: ["🧱 30 s Tlak do zdi (Somatika → Ventil)", "🔥 5krokový průvodce hněvem", "🌊 45 s Vytřepání napětí"],
     },
@@ -359,29 +359,41 @@
       key: "sad", label: "Smutek", color: "#3b82f6", outer: "#1d4ed8", mood: 3,
       subs: ["Tíha", "Osamělost", "Dojetí", "Bezmoc", "Zklamání", "Únava duše"],
       bodyPrompt: "Zkus jen zkontrolovat: necítíš tlak za očima, knedlík v krku, tíhu v ramenou nebo prázdno v hrudníku?",
-      actions: ["💧 Dovolit si pár slz a zapsat do Cryology", "🦋 Klidné Motýlí objetí (1,5 s)", "🏡 Zavřít oči v Bezpečném místě"],
+      actions: ["🫧 75 s Jemný push pro smutek & slzy", "🐝 45 s Včelí bzučení (povolí krk)", "💧 Zapsat slzy do Cryology"],
     },
     {
-      key: "fear", label: "Strach / Stres", color: "#8b5cf6", outer: "#6d28d9", mood: 4,
-      subs: ["Úzkost", "Přetížení", "Nervozita", "Ostražitost", "Tlak na výkon", "Panika"],
-      bodyPrompt: "Mrkni do těla: není dech moc nahoře v hrudníku, ramena u uší, studené prsty nebo stažený žaludek?",
-      actions: ["💨 3× Fyziologický povzdech", "🧊 45 s Reset chladem & dotekem", "🧭 Uzemnění 5–4–3–2–1"],
+      key: "fear", label: "Strach", color: "#6366f1", outer: "#4338ca", mood: 4,
+      subs: ["Úzkost", "Přetížení", "Nervozita", "Ostražitost", "Tlak", "Panika"],
+      bodyPrompt: "Mrkni do těla: není dech moc nahoře v hrudníku, ramena u uší, studené nohy nebo stažený žaludek?",
+      actions: ["💨 3× Fyziologický povzdech", "👀 45 s Sken bezpečí", "🧦 60 s Zahřátí studených nohou"],
+    },
+    {
+      key: "shame", label: "Stud/Vina", color: "#9333ea", outer: "#6b21a8", mood: 3,
+      subs: ["Stud", "Vina", "Trapnost", "Nejsem dost", "Sebelítost", "Perfekce"],
+      bodyPrompt: "Stud tělo stahuje do sebe (ramena dovnitř, pohled dolů, horko v obličeji). Zkus se jemně narovnat a pohladit si paže.",
+      actions: ["🫂 60 s Vlastní držení / Havening", "🌅 Otevřít moji kotvu hrdosti", "✨ Přečíst si EN větu bez klišé"],
     },
     {
       key: "numb", label: "Odpojení", color: "#64748b", outer: "#334155", mood: 5,
-      subs: ["Mlha", "Prázdno", "Otupělost", "V hlavě", "Autopilot", "Obranný smích"],
-      bodyPrompt: "Nemusíš cítit emoci – zkus jen jeden neutrální fyzický bod: váhu chodidel na zemi nebo teplotu dlaní.",
-      actions: ["🎨 Vybarvit 10 políček Mozaiky", "👁️ 60 s Oční reset bloudivého nervu", "🧊 Studený hrnek do dlaní"],
+      subs: ["Mlha", "Prázdno", "Otupělost", "V hlavě", "Autopilot", "Smích-štít"],
+      bodyPrompt: "Nemusíš cítit emoci – zkus jen hrubý fyzický bod: vibraci bzučení v rtech, váhu chodidel nebo studený hrnek v dlaních.",
+      actions: ["🐝 45 s Včelí bzučení (Humming)", "🪑 90 s Pomalý sken těla", "🎨 Vybarvit 10 políček Mozaiky"],
     },
     {
       key: "calm", label: "Klid", color: "#14b8a6", outer: "#0f766e", mood: 7,
       subs: ["Úleva", "Bezpečí", "Přítomnost", "Měkkost", "Svoboda", "Spokojenost"],
       bodyPrompt: "Ukotvi si tenhle moment na 10 vteřin: kde přesně v těle poznáš, že je teď trochu klidněji?",
-      actions: ["🌬️ 3 pomalé cykly dechu 5–5", "🏡 Připsat detail do Bezpečného místa", "💾 Uložit Check-in jako kotvu"],
+      actions: ["🌬️ 3 pomalé cykly dechu 5–5", "🏡 Zkontrolovat Bezpečné místo", "💾 Uložit Check-in jako kotvu"],
     },
     {
-      key: "joy", label: "Radost / Energie", color: "#f59e0b", outer: "#d97706", mood: 8,
-      subs: ["Lehkost", "Zvídavost", "Hrdost", "Naděje", "Hravost", "Odhodlání"],
+      key: "pride", label: "Hrdost", color: "#0ea5e9", outer: "#0369a1", mood: 8,
+      subs: ["Hrdá na sebe", "Vděčnost", "Blízkost", "Důvěra", "Přijetí", "Teplo"],
+      bodyPrompt: "Nech si tenhle pocit chvilku v těle bez shazování! Kde cítíš teplo, úsměv nebo oporu?",
+      actions: ["🌅 Připomenout si svou kotvu hrdosti", "💾 Uložit Check-in pro Progress", "🦋 10 pomalých ťuknutí Motýla"],
+    },
+    {
+      key: "joy", label: "Radost", color: "#f59e0b", outer: "#b45309", mood: 8,
+      subs: ["Lehkost", "Zvídavost", "Nadšení", "Naděje", "Hravost", "Odhodlání"],
       bodyPrompt: "Všimni si, jak vypadá dobrý pocit v těle: uvolněná ramena, lehkost v hrudníku nebo chuť se hýbat?",
       actions: ["✨ Přečíst si dnešní EN větu", "💾 Zapsat Check-in pro křivku Progress", "🎨 Rozprsknout barvy v Mozaice"],
     },
@@ -429,7 +441,7 @@
         const [sx, sy] = polar(cx, cy, 160, smid);
         let rot = smid - 90;
         if (smid > 180) rot += 180;
-        parts.push(`<text x="${sx.toFixed(1)}" y="${sy.toFixed(1)}" fill="#f8fafc" font-size="9.5" font-weight="600" text-anchor="middle" dominant-baseline="middle" transform="rotate(${rot.toFixed(1)} ${sx.toFixed(1)} ${sy.toFixed(1)})" pointer-events="none">${esc(sub)}</text>`);
+        parts.push(`<text x="${sx.toFixed(1)}" y="${sy.toFixed(1)}" fill="#f8fafc" font-size="8.4" font-weight="600" text-anchor="middle" dominant-baseline="middle" transform="rotate(${rot.toFixed(1)} ${sx.toFixed(1)} ${sy.toFixed(1)})" pointer-events="none">${esc(sub)}</text>`);
       });
     });
     parts.push(`<circle cx="${cx}" cy="${cy}" r="39" fill="#0f141e" stroke="#2a374f" stroke-width="2"/>`);
@@ -488,7 +500,11 @@
   }
 
   function initCheckinChips() {
-    const triggers = ["Práce", "Škola", "Vztah / rodina", "Zdraví / únava", "Peníze", "Terapie", "Sama se sebou", "Nevím"];
+    const triggers = [
+      "Práce", "Škola", "Přátelé", "Vztah / rodina", "Život / smysl",
+      "Zdraví / tělo", "Peníze", "Terapie", "Budoucnost", "Minulost",
+      "Samota", "Hranice / tlak okolí", "Sama se sebou", "Nevím",
+    ];
     $("triggerChips").innerHTML = triggers.map((t) => `<button type="button" class="chip">${esc(t)}</button>`).join("");
     $("triggerChips").querySelectorAll(".chip").forEach((b) => {
       b.addEventListener("click", () => {
@@ -736,6 +752,55 @@
     { cue: "3/4 · Teplé dlaně / ťukání patami (15 s)", hint: "Třením rozpal dlaně a přilož je na kotníky/nárty (nebo svižně poťukej patami o podložku).", dur: 15, freq: 415 },
     { cue: "4/4 · Vnímání tepla (15 s)", hint: "Zastav se, vydechni a zkus si na chvíli všimnout lehkého tepla nebo mravenčení v chodidlech.", dur: 15, freq: 480 },
   ], "Hotovo – chodidla prokrvena!", "Teplé nohy dávají nervovému systému přímý signál, že může usnout.", "Zahřátí studených nohou (60 s)");
+
+  // 4 New Somatic Tools: Humming, Safety Orienting, Havening, Body Scan
+  makeGuidedExercise("btnHumToggle", "humCue", "humHint", "humBar", [
+    { cue: "1/3 · Nádech nosem → dlouhé „mmmmmm…“ (15 s)", hint: "Zavřené rty, uvolněná čelist – vnímej vibraci v hrdle a hrudníku.", dur: 15, freq: 300 },
+    { cue: "2/3 · Další hluboké bzučení „mmmmmm…“ (15 s)", hint: "Vibrace mechanicky aktivuje bloudivý nerv a povoluje knedlík v krku.", dur: 15, freq: 330 },
+    { cue: "3/3 · Poslední bzučení + tiché doznění (15 s)", hint: "Na chvilku nic neříkej, jen vnímej ticho v hrdle.", dur: 15, freq: 360 },
+  ], "Hotovo – bloudivý nerv stimulován!", "Všimni si, jestli je v krku o kousek volněji.", "Včelí bzučení / Humming (45 s)");
+
+  makeGuidedExercise("btnOrientToggle", "orientCue", "orientHint", "orientBar", [
+    { cue: "1/3 · Pomalu otoč hlavu DOPRAVA (15 s)", hint: "Líně klouzej pohledem po předmětech v prostoru, nic nehodnoť.", dur: 15, freq: 340 },
+    { cue: "2/3 · Pomalu otoč hlavu DOLEVA (15 s)", hint: "Všímej si barev, světla a vzdáleností – mozek si ověřuje bezpečí.", dur: 15, freq: 390 },
+    { cue: "3/3 · Najdi 3 klidné / neutrální detaily (15 s)", hint: "Zastav pohled na něčem obyčejném nebo příjemném a vydechni.", dur: 15, freq: 440 },
+  ], "Hotovo – orientace v bezpečí dokončena", "Podvědomá ostražitost může o kousek klesnout.", "Sken bezpečí – orientace (45 s)");
+
+  makeGuidedExercise("btnHavenToggle", "havenCue", "havenHint", "havenBar", [
+    { cue: "1/2 · Pomalé hlazení paží dolů (30 s)", hint: "Zkřiž ruce na ramena a pomalu, pevně hlaď paže od ramen k loktům.", dur: 30, freq: 350 },
+    { cue: "2/2 · Pevné kontejnerové držení (30 s)", hint: "Jedna dlaň pod podpaží, druhá na protější rameno – jasné bezpečné hranice těla.", dur: 30, freq: 420 },
+  ], "Hotovo – tělo má jasné hranice", "Můžeš kdykoli povolit.", "Vlastní držení / Havening (60 s)");
+
+  makeGuidedExercise("btnScanToggle", "scanCue", "scanHint", "scanBar", [
+    { cue: "1/6 · Chodidla (15 s)", hint: "Teplá, studená, kontakt s podlahou – anebo „nic necítím“ (OK).", dur: 15, freq: 280 },
+    { cue: "2/6 · Lýtka & kolena (15 s)", hint: "Jen letmý check-in bez snahy cokoliv měnit.", dur: 15, freq: 310 },
+    { cue: "3/6 · Kontakt se židlí / postelí (15 s)", hint: "Váha těla opřená o podložku – nemusíš se držet sama.", dur: 15, freq: 340 },
+    { cue: "4/6 · Břicho & hrudník (15 s)", hint: "Hýbe se dech spíš nahoře nebo dole?", dur: 15, freq: 370 },
+    { cue: "5/6 · Ramena & paže (15 s)", hint: "Jsou spíš zvednutá nebo spuštěná?", dur: 15, freq: 400 },
+    { cue: "6/6 · Čelist & oči (15 s)", hint: "Povol na 2 sekundy stisk zubů a vydechni.", dur: 15, freq: 440 },
+  ], "Hotovo – 6bodový sken těla za tebou!", "I tichá zvědavost bez velkých pocitů se počítá.", "Pomalý sken těla od chodidel (90 s)");
+
+  // Sadness & Stuck Tears Gentle Physical Push (75s)
+  makeGuidedExercise("btnSadPushToggle", "sadPushCue", "sadPushHint", "sadPushBar", [
+    { cue: "1/4 · Velké zívnutí & uvolnění čelisti (15 s)", hint: "Otevři pusu dokořán a schválně si zívni – uvolní to hrdlo a často zvlhčí oči.", dur: 15, freq: 320 },
+    { cue: "2/4 · 3× hlasité, povolené „haaaaa…“ (20 s)", hint: "Obě dlaně na střed hrudníku a dlouhé bezmocné „haaaaa…“ jako při odložení těžkého batohu.", dur: 20, freq: 350 },
+    { cue: "3/4 · Úplně povol břicho & pohled (20 s)", hint: "Zatažené břicho drží kontrolu. Nech ho úplně měkké a přestaň být „statečná“.", dur: 20, freq: 390 },
+    { cue: "4/4 · 1 pravdivá věta potichu nahlas (20 s)", hint: "Bez smíchu: „Tohle mě fakt mrzí / tohle bylo těžký a už mě unavuje to držet.“", dur: 20, freq: 430 },
+  ], "Hotovo – tělo dostalo prostor smutek pustit", "Slzy nebo i jen tichý povzdech – obojí je úleva. Klidně zapiš do Cryology níže.", "Jemný push pro smutek & slzy (75 s)");
+
+  const SAD_SENTENCES = [
+    "„Už jsem dlouho silná a na všechno sama – teď mě prostě unavuje to pořád držet.“",
+    "„Tohle mě fakt bolí a dneska to nemusím shazovat smíchem.“",
+    "„Je v pořádku, že je mi smutno, i když jsem dospělá a jinak všechno zvládám.“",
+    "„Chvíli bych chtěla, abych nemusela být rozumná a někdo mě jen podržel.“",
+    "„Mám právo si pobrečet, i když hlava říká, že to přece není tak hrozný.“",
+    "„Už si to nemusím schovávat na potom – teď jsem v bezpečí a sama se sebou.“",
+  ];
+  let sadSentIdx = 0;
+  $("btnSadSentenceNext").addEventListener("click", () => {
+    sadSentIdx = (sadSentIdx + 1) % SAD_SENTENCES.length;
+    $("sadSentenceOut").textContent = SAD_SENTENCES[sadSentIdx];
+  });
 
   // Insomnia / Sleep Helper
   const SLEEP_LETTERS = ["A", "B", "C", "D", "E", "F", "H", "J", "K", "L", "M", "N", "O", "P", "R", "S", "T", "U", "V", "Z"];
@@ -1145,30 +1210,6 @@
     saveStore();
     $("slWorked").value = "";
     toast("💾 Záznam somatiky uložen pro Sync do PC!");
-  });
-
-  // --- Offline Guided Imaginations & Story Ideas ---
-  const IMAGINATIONS = {
-    atelier: "🎨 Ateliér rozprsklých barev: Vstupuješ do tichého nočního ateliéru. Na podlaze leží štětec, který maluje bez výkonu a bez hodnocení. Každý dnešní pocit můžeš nechat spadnout na plátno jako kapku azurové, zlaté nebo rudé barvy — a odejít lehká.",
-    train: "🌙 Noční vlak do ticha: Sedíš u teplého okna v kupé, kde jsi úplně sama. Venku ubíhají rozmazaná světla měst, kola pravidelně a tiše drncají. Teď nemusíš nic řídit, vlak tě veze sám – stačí opřít hlavu a vydechnout.",
-    island: "🏝️ Ostrov, kde se nemusí nic: Na molu stojí malá úschovna. Odkládáš tam dnešní kontrolu, výkon i nutnost být vtipná nebo silná. Strážce ti dá klíček – kdykoliv si je můžeš vzít zpátky, ale na dnešní noc jsou v bezpečí tam.",
-  };
-  document.querySelectorAll("[data-imag]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const box = $("imagBox");
-      box.textContent = IMAGINATIONS[btn.dataset.imag] || "";
-      box.classList.remove("hidden");
-    });
-  });
-  $("btnSaveIdea").addEventListener("click", () => {
-    const t = $("ideaTitle").value.trim();
-    const c = $("ideaContent").value.trim();
-    if (!t && !c) { toast("Napiš aspoň krátký nápad."); return; }
-    store.storyIdeas.unshift({ pocket_id: uid(), synced: false, created_at: new Date().toISOString().slice(0, 10), title: t || "Nápad na scénář", content: c });
-    saveStore();
-    $("ideaTitle").value = "";
-    $("ideaContent").value = "";
-    toast("📖 Nápad uložen – při Syncu se pošle do PC!");
   });
 
   // --- SYNC TO PC (Tailscale URL Handoff + Auto-Check Banner + JSON Backup) ---

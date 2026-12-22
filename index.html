@@ -48,7 +48,7 @@
       </div>
 
       <div class="card">
-        <h2>🎡 Kolo emocí</h2>
+        <h2>🎡 Kolo emocí (48 odstínů)</h2>
         <p class="muted" style="margin:0 0 10px;">Klikni na vnitřní nebo vnější výseč – dostaneš hned otázku pro tělo i 3 praktické tipy, co dělat teď.</p>
         <div class="wheel-wrap">
           <svg id="emotionWheelSvg" class="wheel-svg" viewBox="0 0 420 420" role="img" aria-label="Kolo emocí"></svg>
@@ -102,9 +102,9 @@
       <div class="subtabs">
         <button class="subtab active" data-som="calm" type="button">🦋 Klid &amp; Dech</button>
         <button class="subtab" data-som="sleep" type="button">🌙 Spánek &amp; Nohy</button>
-        <button class="subtab" data-som="vent" type="button">🌋 Ventil &amp; Emoce</button>
+        <button class="subtab" data-som="vent" type="button">🌋 Ventil &amp; Smutek</button>
         <button class="subtab" data-som="mosaic" type="button">🎨 Mozaika &amp; Věty</button>
-        <button class="subtab" data-som="safe" type="button">🏡 Místo &amp; Scénáře</button>
+        <button class="subtab" data-som="safe" type="button">🏡 Místo &amp; Deník</button>
       </div>
 
       <!-- SUB 1: KLID & DECH -->
@@ -191,6 +191,46 @@
           <div id="coldHint" class="muted">Okamžitý fyzický přepínač z hlavy zpět do těla.</div>
           <div class="prog-track"><div id="coldBar" class="prog-fill"></div></div>
         </div>
+
+        <div class="card azure-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <h2>🐝 Včelí bzučení / Humming (45 s)</h2>
+            <button id="btnHumToggle" class="btn sm" type="button">Spustit</button>
+          </div>
+          <div id="humCue" style="font-weight:700;color:var(--azure);margin-top:4px;">3× nádech + dlouhé „mmmmmm…“ se zavřenými rty</div>
+          <div id="humHint" class="muted">Vibrace v hrdle mechanicky zklidňuje bloudivý nerv a povoluje knedlík v krku.</div>
+          <div class="prog-track"><div id="humBar" class="prog-fill"></div></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <h2>👀 Sken bezpečí – orientace (45 s)</h2>
+            <button id="btnOrientToggle" class="btn amber sm" type="button">Spustit</button>
+          </div>
+          <div id="orientCue" style="font-weight:700;color:var(--amber);margin-top:4px;">Pomalu doprava → doleva → 3 neutrální detaily</div>
+          <div id="orientHint" class="muted">Vypíná podvědomou ostražitost („tady mi nic nehrozí“).</div>
+          <div class="prog-track"><div id="orientBar" class="prog-fill"></div></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <h2>🫂 Vlastní držení / Havening (60 s)</h2>
+            <button id="btnHavenToggle" class="btn secondary sm" type="button">Spustit</button>
+          </div>
+          <div id="havenCue" style="font-weight:700;color:var(--azure);margin-top:4px;">30 s hlazení paží dolů → 30 s pevné objetí sebe</div>
+          <div id="havenHint" class="muted">Tělesný pocit bezpečných hranic a zklidnění kritika.</div>
+          <div class="prog-track"><div id="havenBar" class="prog-fill"></div></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <h2>🪑 Sken těla od chodidel (90 s)</h2>
+            <button id="btnScanToggle" class="btn secondary sm" type="button">Spustit</button>
+          </div>
+          <div id="scanCue" style="font-weight:700;color:var(--azure);margin-top:4px;">Chodidla → Kolena → Židle → Břicho → Ramena → Čelist</div>
+          <div id="scanHint" class="muted">6 bodů po 15 s – odpověď „nic necítím“ je naprosto správně.</div>
+          <div class="prog-track"><div id="scanBar" class="prog-fill"></div></div>
+        </div>
       </div>
 
       <!-- SUB 1B: SPÁNEK (INSOMNIE) & STUDENÉ NOHY -->
@@ -267,6 +307,28 @@
           <div class="btn-row" style="margin-top:10px;">
             <button id="btnAngerSave" class="btn" type="button">💾 Uložit (pro PC)</button>
             <button id="btnAngerCopy" class="btn secondary" type="button">📋 Zkopírovat (1–5)</button>
+          </div>
+        </div>
+
+        <div class="card azure-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h2>🫧 Jemný „push“ pro smutek &amp; slzy (75 s)</h2>
+            <button id="btnSadPushToggle" class="btn sm" type="button">Spustit</button>
+          </div>
+          <p class="muted" style="margin:4px 0 6px;">Když je v těle smutek, ale hlava nepustí kontrolu (mimo filmy a písničky).</p>
+          <div id="sadPushCue" style="font-weight:700;color:var(--azure);">Zívnutí (čelist) → Hlasité „haaaa…“ → Měkké břicho → 1 pravdivá věta</div>
+          <div id="sadPushHint" class="muted" style="margin-top:3px;">Napnutá čelist a zatažené břicho fyzicky blokují slzný reflex.</div>
+          <div class="prog-track"><div id="sadPushBar" class="prog-fill"></div></div>
+          <div style="background:#101623;border:1px solid var(--border);border-radius:11px;padding:10px 12px;margin-top:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;">
+              <strong style="font-size:12.5px;color:var(--amber);">🗣️ 1 pravdivá věta potichu nahlas (bez smíchu):</strong>
+              <button id="btnSadSentenceNext" class="btn secondary sm" type="button">Další ↻</button>
+            </div>
+            <div id="sadSentenceOut" style="font-size:14px;font-weight:600;line-height:1.45;">„Už jsem dlouho silná a na všechno sama – teď mě prostě unavuje to pořád držet.“</div>
+          </div>
+          <div class="muted" style="margin-top:8px;font-size:12.5px;">
+            • <strong>Pozice na boku pod těžkou dekou</strong> + čelo o polštář (tělo v úkrytu pustí kontrolu snáz).<br />
+            • <strong>3min neodeslaný dopis</strong>: začni <em>„Mrzí mě, že…“</em> nebo <em>„Přála bych si, aby…“</em> bez vtipkování.
           </div>
         </div>
 
@@ -416,22 +478,6 @@
           <label for="spSense">Zvuky, teplota, dotek, kotvicí věta:</label>
           <textarea id="spSense" placeholder="Co tě tam spolehlivě ukotví…"></textarea>
           <button id="btnSaveSafePlace" class="btn full" type="button" style="margin-top:8px;">💾 Uložit Bezpečné místo v mobilu</button>
-        </div>
-
-        <div class="card">
-          <h2>📖 Offline imaginace &amp; nápady na scénáře</h2>
-          <p class="muted" style="margin:0 0 8px;">Živé AI pokračování příběhů běží doma na Ollamě, ale tady si můžeš projít klidnou imaginaci nebo si zapsat nápad/ponuku, která se při Syncu pošle do PC.</p>
-          <div class="btn-row" style="margin-bottom:8px;">
-            <button class="btn secondary sm" data-imag="atelier" type="button">🎨 Ateliér barev</button>
-            <button class="btn secondary sm" data-imag="train" type="button">🌙 Noční vlak</button>
-            <button class="btn secondary sm" data-imag="island" type="button">🏝️ Ostrov klidu</button>
-          </div>
-          <div id="imagBox" class="card amber-card hidden" style="margin:6px 0 10px;font-size:14px;"></div>
-
-          <label for="ideaTitle">Nápad / ponuka pro scénář s Ollamou:</label>
-          <input id="ideaTitle" type="text" placeholder="Krátký název scény nebo směru…" />
-          <textarea id="ideaContent" placeholder="Co by se mělo v příběhu stát, jaká atmosféra…"></textarea>
-          <button id="btnSaveIdea" class="btn secondary full" type="button" style="margin-top:8px;">💾 Uložit nápad pro Ollamu (Sync do PC)</button>
         </div>
 
         <div class="card">
