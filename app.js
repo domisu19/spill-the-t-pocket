@@ -1425,6 +1425,22 @@
     toast("📦 Záloha stažena.");
   });
 
+  if ($("btnRefreshApp")) {
+    $("btnRefreshApp").addEventListener("click", async () => {
+      try {
+        if ("caches" in window) {
+          const ks = await caches.keys();
+          await Promise.all(ks.map((k) => caches.delete(k)));
+        }
+        if ("serviceWorker" in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map((r) => r.update()));
+        }
+      } catch (_) {}
+      window.location.reload(true);
+    });
+  }
+
   // Init
   handlePcReturnHash();
   renderPersonalAnchor();
