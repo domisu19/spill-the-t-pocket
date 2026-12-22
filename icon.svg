@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="30%" cy="25%" r="80%">
+      <stop offset="0%" stop-color="#1a2740"/>
+      <stop offset="100%" stop-color="#0d121c"/>
+    </radialGradient>
+    <linearGradient id="az" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#18c8ff"/>
+      <stop offset="100%" stop-color="#14b8a6"/>
+    </linearGradient>
+    <linearGradient id="am" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <circle cx="150" cy="140" r="68" fill="#18c8ff" opacity="0.14"/>
+  <circle cx="370" cy="365" r="82" fill="#f59e0b" opacity="0.15"/>
+  <path d="M256 262 C215 170, 108 135, 92 215 C80 278, 165 300, 232 288 C178 318, 134 382, 186 402 C228 418, 250 352, 256 306 Z" fill="url(#az)"/>
+  <path d="M256 262 C297 170, 404 135, 420 215 C432 278, 347 300, 280 288 C334 318, 378 382, 326 402 C284 418, 262 352, 256 306 Z" fill="url(#am)"/>
+  <rect x="247" y="190" width="18" height="145" rx="9" fill="#e6edf6"/>
+</svg>

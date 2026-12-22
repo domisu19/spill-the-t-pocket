@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Spill Pocket" />
+  <meta name="theme-color" content="#0f141e" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <title>Spill the T – Pocket</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="./icon.svg" alt="" />
+      <div>Spill the T <span>Pocket</span></div>
+    </div>
+    <div class="top-actions">
+      <select id="ambientSel" style="width:auto;padding:6px 9px;font-size:12.5px;" aria-label="Zvuk na pozadí">
+        <option value="off">🔇 Podkres: Ticho</option>
+        <option value="rain">🌧️ Déšť</option>
+        <option value="storm">⛈️ Bouřka v dálce</option>
+        <option value="waves">🌊 Mořské vlny</option>
+        <option value="forest">🌲 Lesní vánek</option>
+        <option value="fire">🔥 Praskající krb</option>
+        <option value="warm">🎵 Teplý dron</option>
+        <option value="bowl">🔔 Tibetské mísy</option>
+      </select>
+      <button id="muteAllBtn" class="btn secondary sm" type="button" title="Vypnout/zapnout všechny zvuky">🔊</button>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <div id="autoSyncBanner" class="card amber-card hidden" style="padding:11px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+      <div id="autoSyncBannerText" style="font-size:13px;font-weight:700;"></div>
+      <button id="btnBannerSync" class="btn sm" type="button">🚀 Poslat do PC</button>
+    </div>
+
+    <!-- TAB 1: CHECK-IN & KOLO EMOCÍ -->
+    <section id="tab-checkin" class="tab-sec">
+      <div class="card azure-card">
+        <h1>Jak se dneska máš?</h1>
+        <p class="muted" style="margin:0;">100% soukromě v tvém mobilu (funguje i offline). Vše se pak jedním klikem přenese do PC.</p>
+      </div>
+
+      <div class="card">
+        <h2>🎡 Kolo emocí</h2>
+        <p class="muted" style="margin:0 0 10px;">Klikni na vnitřní nebo vnější výseč – dostaneš hned otázku pro tělo i 3 praktické tipy, co dělat teď.</p>
+        <div class="wheel-wrap">
+          <svg id="emotionWheelSvg" class="wheel-svg" viewBox="0 0 420 420" role="img" aria-label="Kolo emocí"></svg>
+          <div id="wheelSelectedBadge" class="muted" style="margin-top:6px;">Klikni na emoci v kole výše</div>
+        </div>
+        <div id="wheelSubChips" class="chip-group" style="margin-top:10px;"></div>
+        <div id="wheelGuideBox" class="card amber-card hidden" style="margin-top:10px;margin-bottom:0;"></div>
+      </div>
+
+      <div class="card">
+        <h2>🧭 Co to spustilo &amp; tělo</h2>
+        <label>Původce / spouštěč (vyber klidně víc):</label>
+        <div id="triggerChips" class="chip-group"></div>
+
+        <label>Počasí v hlavě:</label>
+        <div id="weatherChips" class="chip-group"></div>
+
+        <label>Kde to (ne)cítíš v těle:</label>
+        <div id="bodyZoneChips" class="chip-group"></div>
+        <input id="ciWhere" type="text" placeholder="Např. čelist, hrudník, prázdno / odpojení…" />
+
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px;">
+          <div>
+            <label>Nálada: <strong id="ciMoodVal">6</strong>/10</label>
+            <input id="ciMood" type="range" min="1" max="10" value="6" />
+          </div>
+          <div>
+            <label>Energie: <strong id="ciEnergyVal">5</strong>/10</label>
+            <input id="ciEnergy" type="range" min="1" max="10" value="5" />
+          </div>
+          <div>
+            <label>Tělo: <strong id="ciBodyVal">4</strong>/10</label>
+            <input id="ciBody" type="range" min="1" max="10" value="4" />
+          </div>
+        </div>
+
+        <label style="display:flex;align-items:center;gap:8px;margin-top:10px;cursor:pointer;">
+          <input id="ciDisconnOk" type="checkbox" style="width:18px;height:18px;accent-color:var(--azure);" />
+          <span>Jsem teď odpojená od těla – a je to v pořádku</span>
+        </label>
+
+        <label for="ciNote">Krátká poznámka (volitelné):</label>
+        <textarea id="ciNote" placeholder="Jedna věta pro sebe nebo na terapii…"></textarea>
+
+        <button id="btnSaveCheckin" class="btn full" type="button" style="margin-top:10px;">💾 Uložit Check-in (připravit pro PC)</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: SOMATIKA -->
+    <section id="tab-somatics" class="tab-sec hidden">
+      <div class="subtabs">
+        <button class="subtab active" data-som="calm" type="button">🦋 Klid &amp; Dech</button>
+        <button class="subtab" data-som="sleep" type="button">🌙 Spánek &amp; Nohy</button>
+        <button class="subtab" data-som="vent" type="button">🌋 Ventil &amp; Emoce</button>
+        <button class="subtab" data-som="mosaic" type="button">🎨 Mozaika &amp; Věty</button>
+        <button class="subtab" data-som="safe" type="button">🏡 Místo &amp; Scénáře</button>
+      </div>
+
+      <!-- SUB 1: KLID & DECH -->
+      <div id="som-calm" class="som-panel">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h2>🦋 Motýlí objetí</h2>
+            <div class="btn-row">
+              <button id="btnButterflySound" class="btn secondary sm" type="button">🔊 L/P: ZAP</button>
+              <select id="butterflySpeed" style="width:auto;padding:6px 8px;font-size:12.5px;">
+                <option value="1200">Klidně (1,2 s)</option>
+                <option value="900">Středně (0,9 s)</option>
+                <option value="1500">Pomalu (1,5 s)</option>
+              </select>
+              <button id="btnButterflyToggle" class="btn sm" type="button">Spustit</button>
+            </div>
+          </div>
+          <p class="muted" style="margin:4px 0 6px;">Zkřiž ruce na hrudníku a jemně ťukej podle světýlek nebo L/P zvuku se zavřenýma očima.</p>
+          <div class="butterfly-stage">
+            <div id="wingLeft" class="wing">LEVÁ</div>
+            <div style="text-align:center;min-width:52px;"><strong id="butterflyCount" style="font-size:20px;color:var(--azure);">0</strong><div class="muted" style="font-size:11px;">ťuknutí</div></div>
+            <div id="wingRight" class="wing right">PRAVÁ</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h2>🌬️ Sledování dechu</h2>
+            <div class="btn-row">
+              <button id="btnBreathSound" class="btn secondary sm" type="button">🔊 Zvuk: ZAP</button>
+              <select id="breathMode" style="width:auto;padding:6px 8px;font-size:12.5px;">
+                <option value="4-2-6">Zklidňující 4–2–6</option>
+                <option value="4-7-8">Na usínání 4–7–8</option>
+                <option value="4-4-4-4">Čtverec 4–4–4–4</option>
+                <option value="5-0-5">Plynulý 5–5</option>
+              </select>
+              <button id="btnBreathToggle" class="btn amber sm" type="button">Spustit</button>
+            </div>
+          </div>
+          <div class="breath-wrap">
+            <div id="breathOrb" class="breath-orb">Připraveno</div>
+            <div id="breathCue" style="margin-top:16px;font-weight:600;color:var(--azure);text-align:center;">Klikni Spustit – můžeš i zavřít oči.</div>
+            <div id="breathCycles" class="muted" style="margin-top:4px;">Dokončeno cyklů: 0</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <h2>🌊 Vytřepání napětí (45 s)</h2>
+            <button id="btnShakeToggle" class="btn amber sm" type="button">Spustit</button>
+          </div>
+          <p class="muted" style="margin:4px 0 6px;">Skvělé, když klidové cvičení nejde a v těle je přetlak nebo tuhnutí. Ruce → ramena → nohy → hluboký výdech.</p>
+          <div id="shakeCue" style="font-weight:700;color:var(--amber);">Připraveno – stačí stát nebo sedět.</div>
+          <div id="shakeHint" class="muted" style="margin-top:3px;">45 vteřin řízeného uvolnění s jemným tónem při změně fáze.</div>
+          <div class="prog-track"><div id="shakeBar" class="prog-fill"></div></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <h2>💪 Zatni &amp; Pusť (PMR 4 body)</h2>
+            <button id="btnPmrToggle" class="btn secondary sm" type="button">Spustit</button>
+          </div>
+          <div id="pmrPart" style="font-weight:700;color:var(--azure);margin-top:4px;">Čelist → ramena → pěsti → břicho</div>
+          <div id="pmrAction" class="muted">4 s napnutí a 6 s úplného povolení. Tón ohlásí každou změnu.</div>
+          <div class="prog-track"><div id="pmrBar" class="prog-fill"></div></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <h2>👁️ Oční reset bloudivého nervu (60 s)</h2>
+            <button id="btnEyeToggle" class="btn secondary sm" type="button">Spustit</button>
+          </div>
+          <div id="eyeCue" style="font-weight:700;color:var(--azure);margin-top:4px;">Hlava rovně, jen oči doprava (30 s) → doleva (30 s)</div>
+          <div id="eyeHint" class="muted">Často spustí přirozený povzdech nebo zívnutí.</div>
+          <div class="prog-track"><div id="eyeBar" class="prog-fill"></div></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <h2>🧊 Reset chladem &amp; dotekem (45 s)</h2>
+            <button id="btnColdToggle" class="btn secondary sm" type="button">Spustit</button>
+          </div>
+          <div id="coldCue" style="font-weight:700;color:var(--azure);margin-top:4px;">15 s chlad → 15 s dlaně na hrudník/břicho → 15 s výdechy</div>
+          <div id="coldHint" class="muted">Okamžitý fyzický přepínač z hlavy zpět do těla.</div>
+          <div class="prog-track"><div id="coldBar" class="prog-fill"></div></div>
+        </div>
+      </div>
+
+      <!-- SUB 1B: SPÁNEK (INSOMNIE) & STUDENÉ NOHY -->
+      <div id="som-sleep" class="som-panel hidden">
+        <div class="card amber-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <h2>🧦 Zahřátí studených nohou (60 s)</h2>
+            <button id="btnWarmFeetToggle" class="btn amber sm" type="button">Spustit</button>
+          </div>
+          <p class="muted" style="margin:4px 0 6px;">Lýtková pumpa + kotníky + prsty u nohou – rozhýbe krev do chodidel v sedě i večer pod peřinou.</p>
+          <div id="feetCue" style="font-weight:700;color:var(--amber);">Špičky → Kotníky &amp; prsty → Teplé dlaně → Teplo</div>
+          <div id="feetHint" class="muted" style="margin-top:3px;">Teplá chodidla zároveň dávají tělu signál ke spánku.</div>
+          <div class="prog-track"><div id="feetBar" class="prog-fill"></div></div>
+        </div>
+
+        <div class="card azure-card">
+          <h2>🌙 Pomocník na usínání (Insomnie)</h2>
+          <p class="muted" style="margin:0 0 10px;">Když hlava večer nechce vypnout – vyber techniku a nech se vést potmě i se zavřenýma očima.</p>
+          <div class="btn-row" style="margin-bottom:10px;">
+            <button id="btnSleepShuffle" class="btn sm" type="button">🔤 Písmenka (míchání)</button>
+            <button id="btnSleepMilitary" class="btn secondary sm" type="button">🛏️ 2min uvolnění</button>
+            <button id="btnSleepCount" class="btn secondary sm" type="button">🔢 300 po 3</button>
+          </div>
+          <div id="sleepTitle" style="font-size:17px;font-weight:800;color:var(--azure);text-align:center;">Vyber techniku výše</div>
+          <div id="sleepCue" class="muted" style="text-align:center;margin-top:6px;">
+            <strong>Kognitivní míchání:</strong> na každé písmenko si v duchu představ 3–4 náhodné obyčejné věci bez děje – mozek přepne do spánkového režimu.
+          </div>
+          <div class="prog-track"><div id="sleepBar" class="prog-fill"></div></div>
+          <div class="btn-row" style="justify-content:center;margin-top:8px;">
+            <button id="btnSleepNext" class="btn secondary sm hidden" type="button">Další ▶</button>
+            <button id="btnSleep478" class="btn amber sm" type="button">🌬️ Spánkový dech 4–7–8</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB 2: VENTIL & EMOCE -->
+      <div id="som-vent" class="som-panel hidden">
+        <div class="card amber-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <h2>🔥 5krokový průvodce hněvem &amp; emocí</h2>
+            <button id="btnAngerReset" class="btn secondary sm" type="button">Vyčistit</button>
+          </div>
+          <p class="muted" style="margin:0 0 8px;">Přesně podle zadání z terapie – projdi krok po kroku bez tlaku, že „musíš cítit víc“.</p>
+
+          <label for="angStep1">1) Situace, kdy mě někdo naštval:</label>
+          <input id="angStep1" type="text" placeholder="Krátce co se stalo…" />
+
+          <label for="angStep2">2) Kde to cítím v těle:</label>
+          <div id="angBodyChips" class="chip-group"></div>
+          <input id="angStep2" type="text" placeholder="Např. napjatá čelist, zaťaté pěsti, celkové pnutí…" />
+
+          <label for="angStep3">3) Co se stane, když si toho všimnu:</label>
+          <div id="angReactChips" class="chip-group"></div>
+          <input id="angStep3" type="text" placeholder="Např. zatnu čelist, trochu se mračím…" />
+
+          <label for="angStep4">4) Nevyskakuje hlas, který to zakazuje?</label>
+          <div id="angVoiceChips" class="chip-group"></div>
+          <input id="angStep4" type="text" placeholder="Např. žádný takový hlásek tam není / neměla bych se zlobit…" />
+
+          <label for="angStep5">5) Chvíli s tím pocitem jen být a pozorovat bez zásahu:</label>
+          <div class="btn-row" style="margin-bottom:6px;">
+            <select id="angObsSec" style="width:auto;padding:6px 10px;font-size:13px;">
+              <option value="20">20 vteřin</option>
+              <option value="30" selected>30 vteřin</option>
+              <option value="45">45 vteřin</option>
+            </select>
+            <button id="btnAngObsTimer" class="btn amber sm" type="button">⏱️ Pozorovat</button>
+          </div>
+          <div id="angObsCue" class="muted">Spusť časovač a jen sleduj, co se děje – nemusíš nic měnit ani „cítit víc“.</div>
+          <div class="prog-track"><div id="angObsBar" class="prog-fill"></div></div>
+          <div id="angObsChips" class="chip-group"></div>
+          <textarea id="angStep5" placeholder="Co se dělo během pozorování…"></textarea>
+
+          <div class="btn-row" style="margin-top:10px;">
+            <button id="btnAngerSave" class="btn" type="button">💾 Uložit (pro PC)</button>
+            <button id="btnAngerCopy" class="btn secondary" type="button">📋 Zkopírovat (1–5)</button>
+          </div>
+        </div>
+
+        <div class="card azure-card">
+          <h2>💧 Cryology Log</h2>
+          <p class="muted" style="margin:0 0 8px;">Zapiš si moment slz nebo silného dojetí hned na mobilu – při synchronizaci se sám čistě dopíše na konec <strong>Cryology.docx</strong> na PC.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div>
+              <label for="cryoDate">Datum:</label>
+              <input id="cryoDate" type="date" />
+            </div>
+            <div>
+              <label for="cryoIntensity">Intenzita:</label>
+              <select id="cryoIntensity">
+                <option value="těsně před slzami / tlak za očima">Tlak za očima / téměř</option>
+                <option value="pár slz" selected>Pár slz</option>
+                <option value="pláč s úlevou">Pláč s úlevou</option>
+                <option value="silný pláč">Silný pláč</option>
+              </select>
+            </div>
+          </div>
+          <label for="cryoTrigger">Co to spustilo / kontext:</label>
+          <input id="cryoTrigger" type="text" placeholder="Scéna, věta, únava, vzpomínka…" />
+          <label for="cryoBody">Co se dělo v těle / jak to šlo:</label>
+          <textarea id="cryoBody" placeholder="Tlak na hrudníku, povolení ramen, jestli to šlo pustit…"></textarea>
+          <label>Úleva potom: <strong id="cryoReliefVal">6</strong>/10</label>
+          <input id="cryoRelief" type="range" min="1" max="10" value="6" />
+          <button id="btnCryoSave" class="btn full" type="button" style="margin-top:10px;">💧 Uložit do Cryology (pro Word v PC)</button>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <h2>🔥 Spalovač přetlaku (bez ukládání)</h2>
+            <button id="btnVentTimer" class="btn secondary sm" type="button">⏱️ 2 min</button>
+          </div>
+          <p id="ventTimerLabel" class="muted" style="margin:4px 0 8px;">Napiš úplně bez cenzury, co tě štve – pak klikni Spálit na prach a zmizí to navždy.</p>
+          <textarea id="ventPad" class="vent-pad" placeholder="Tady nemusíš být slušná ani rozumná…"></textarea>
+          <button id="btnVentBurn" class="btn danger full" type="button" style="margin-top:8px;">🔥 Spálit na prach</button>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <h2>💨 Fyziologický povzdech</h2>
+            <button id="btnSighStart" class="btn secondary sm" type="button">Spustit (3×)</button>
+          </div>
+          <div id="sighCue" style="font-weight:700;color:var(--azure);margin-top:4px;">Dvojitý nádech nosem + jeden dlouhý výdech pusou</div>
+          <div class="prog-track"><div id="sighBar" class="prog-fill"></div></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <h2>🧱 Tlak do zdi (30 s vybití hněvu)</h2>
+            <button id="btnWallStart" class="btn amber sm" type="button">Spustit</button>
+          </div>
+          <div id="wallCue" class="muted" style="margin-top:4px;">Opři dlaně o zeď a tlač plnou silou po dobu odpočtu, pak prudce povol.</div>
+          <div class="prog-track"><div id="wallBar" class="prog-fill"></div></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <h2>🧭 Uzemnění 5–4–3–2–1</h2>
+            <button id="btnGroundReset" class="btn secondary sm" type="button">Reset</button>
+          </div>
+          <div id="groundSteps" class="ground-grid"></div>
+        </div>
+      </div>
+
+      <!-- SUB 3: MOZAIKA & VĚTY -->
+      <div id="som-mosaic" class="som-panel hidden">
+        <div class="card">
+          <h2>✨ Inspirational Statements (EN)</h2>
+          <p class="muted" style="margin:0 0 10px;">Zero-cliché grounding sentences in English – tap Speak and close your eyes.</p>
+          <div id="affText" class="aff-box"></div>
+          <div id="affCounter" class="muted" style="text-align:center;margin:8px 0;"></div>
+          <div class="btn-row" style="justify-content:center;">
+            <button id="btnAffPrev" class="btn secondary sm" type="button">◀</button>
+            <button id="btnAffSpeak" class="btn sm" type="button">🔊 Přečíst nahlas (EN)</button>
+            <button id="btnAffNext" class="btn secondary sm" type="button">▶</button>
+          </div>
+          <div style="display:flex;gap:6px;margin-top:12px;">
+            <input id="customAffInput" type="text" placeholder="Přidat vlastní anglickou větu…" />
+            <button id="btnAddAff" class="btn secondary sm" type="button">+ Přidat</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <h2>🎨 Somatická mozaika</h2>
+            <select id="mosaicPattern" style="width:auto;padding:6px 9px;font-size:13px;">
+              <option value="mandala">Sluneční mandala</option>
+              <option value="waves">Vlny</option>
+              <option value="crystal">Krystal</option>
+            </select>
+          </div>
+          <div class="mosaic-box">
+            <div id="mosaicPalette" class="swatch-row"></div>
+            <label style="display:inline-flex;align-items:center;gap:8px;margin:2px 0;">
+              <input id="mosaicCustomColor" type="color" value="#18c8ff" style="width:32px;height:32px;padding:0;border-radius:8px;border:1px solid var(--border);background:transparent;" />
+              <span class="muted">Vlastní libovolná barva</span>
+            </label>
+            <svg id="mosaicSvg" class="mosaic-svg" viewBox="0 0 420 420"></svg>
+            <div class="btn-row">
+              <button id="btnMosaicSpark" class="btn amber sm" type="button">✨ Rozprsknout barvy</button>
+              <button id="btnMosaicClear" class="btn secondary sm" type="button">Vyčistit</button>
+              <button id="btnMosaicSave" class="btn secondary sm" type="button">💾 Stáhnout PNG</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB 4: BEZPEČNÉ MÍSTO & DENÍK -->
+      <div id="som-safe" class="som-panel hidden">
+        <div id="personalAnchorCard" class="card amber-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h2 id="pocketAnchorTitle">🌅 Moje osobní kotva bezpečí (Imaginace + Video)</h2>
+            <div class="btn-row">
+              <button id="btnPocketAnchorGuide" class="btn amber sm hidden" type="button">✨ Spustit imaginaci</button>
+              <button id="btnPocketAnchorNext" class="btn secondary sm hidden" type="button">Další ▶</button>
+            </div>
+          </div>
+          <div id="pocketAnchorEmpty" class="muted" style="margin-top:4px;">
+            Zatím prázdné (v kódu apky schválně nejsou žádná tvá osobní data). Až jednou provedeš <strong>Sync do PC</strong>, tvoje osobní kotva i s videem se soukromě přenese přímo do tohoto iPhonu!
+          </div>
+          <div id="pocketAnchorContent" class="hidden" style="margin-top:8px;">
+            <div id="pocketAnchorStepTitle" style="font-weight:800;color:var(--amber);margin-bottom:4px;"></div>
+            <div id="pocketAnchorStepBody" style="font-size:14px;line-height:1.55;"></div>
+            <div class="prog-track"><div id="pocketAnchorBar" class="prog-fill"></div></div>
+            <div id="pocketAnchorVideoWrap" class="hidden" style="margin-top:10px;">
+              <div class="btn-row" style="margin-bottom:8px;">
+                <button id="btnPocketAnchorPlay" class="btn sm" type="button">▶️ Pustit oblíbený moment</button>
+                <a id="pocketAnchorYtLink" href="#" target="_blank" rel="noopener" class="btn secondary sm" style="text-decoration:none;">🔗 YouTube</a>
+              </div>
+              <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;border:1px solid var(--border);background:#0c111b;">
+                <iframe id="pocketAnchorFrame" title="Osobní kotva" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card azure-card">
+          <h2>🏡 Moje Bezpečné místo (v mobilu)</h2>
+          <p class="muted" style="margin:0 0 8px;">Uloženo jen u tebe v telefonu pro rychlé připomenutí kdykoli mimo domov.</p>
+          <label for="spTitle">Název místa:</label>
+          <input id="spTitle" type="text" placeholder="Moje bezpečné místo…" />
+          <label for="spVisuals">Co tam vidím / barvy / světlo:</label>
+          <textarea id="spVisuals" placeholder="Detaily obrazu…"></textarea>
+          <label for="spSense">Zvuky, teplota, dotek, kotvicí věta:</label>
+          <textarea id="spSense" placeholder="Co tě tam spolehlivě ukotví…"></textarea>
+          <button id="btnSaveSafePlace" class="btn full" type="button" style="margin-top:8px;">💾 Uložit Bezpečné místo v mobilu</button>
+        </div>
+
+        <div class="card">
+          <h2>📖 Offline imaginace &amp; nápady na scénáře</h2>
+          <p class="muted" style="margin:0 0 8px;">Živé AI pokračování příběhů běží doma na Ollamě, ale tady si můžeš projít klidnou imaginaci nebo si zapsat nápad/ponuku, která se při Syncu pošle do PC.</p>
+          <div class="btn-row" style="margin-bottom:8px;">
+            <button class="btn secondary sm" data-imag="atelier" type="button">🎨 Ateliér barev</button>
+            <button class="btn secondary sm" data-imag="train" type="button">🌙 Noční vlak</button>
+            <button class="btn secondary sm" data-imag="island" type="button">🏝️ Ostrov klidu</button>
+          </div>
+          <div id="imagBox" class="card amber-card hidden" style="margin:6px 0 10px;font-size:14px;"></div>
+
+          <label for="ideaTitle">Nápad / ponuka pro scénář s Ollamou:</label>
+          <input id="ideaTitle" type="text" placeholder="Krátký název scény nebo směru…" />
+          <textarea id="ideaContent" placeholder="Co by se mělo v příběhu stát, jaká atmosféra…"></textarea>
+          <button id="btnSaveIdea" class="btn secondary full" type="button" style="margin-top:8px;">💾 Uložit nápad pro Ollamu (Sync do PC)</button>
+        </div>
+
+        <div class="card">
+          <h2>📝 Rychlý záznam somatiky (pro PC)</h2>
+          <label for="slName">Cvičení / co jsem zkoušela:</label>
+          <input id="slName" type="text" placeholder="Např. Motýlí objetí, Vytřepání napětí, Dech…" />
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div>
+              <label for="slBefore">Tělo před (1–10):</label>
+              <input id="slBefore" type="number" min="1" max="10" value="3" />
+            </div>
+            <div>
+              <label for="slAfter">Tělo po (1–10):</label>
+              <input id="slAfter" type="number" min="1" max="10" value="5" />
+            </div>
+          </div>
+          <label for="slWorked">Co aspoň malinko pomohlo:</label>
+          <textarea id="slWorked" placeholder="Stačí jedno slovo…"></textarea>
+          <button id="btnSaveSomaticLog" class="btn full" type="button" style="margin-top:8px;">💾 Uložit záznam somatiky</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SYNC DO PC -->
+    <section id="tab-sync" class="tab-sec hidden">
+      <div class="card azure-card">
+        <h1>🔄 Synchronizace do PC</h1>
+        <p class="muted" style="margin:0;">Všechny záznamy jsou uložené jen v tomto iPhonu. Až doma zapneš PC se Spill the T (+ Tailscale), jedním klikem je přeliješ do databáze i do <strong>Cryology.docx</strong>.</p>
+      </div>
+
+      <div class="card">
+        <h2>Čeká na odeslání do PC</h2>
+        <div id="syncSummary" style="font-size:15px;font-weight:700;margin-bottom:10px;"></div>
+
+        <label for="pcUrlInput">Adresa tvého PC přes Tailscale (uloží se jen v iPhonu):</label>
+        <input id="pcUrlInput" type="url" placeholder="http://100.x.y.z:8765" />
+        <label style="display:flex;align-items:center;gap:8px;margin:8px 0 10px;cursor:pointer;">
+          <input id="autoSyncToggle" type="checkbox" style="width:18px;height:18px;accent-color:var(--azure);" />
+          <span>⚡ Automaticky hlídat spojení s PC a nabídnout okamžitý sync</span>
+        </label>
+        <p class="muted" style="margin:0 0 12px;">Záznamy se v mobilu <strong>nikdy nepřepisují</strong> – klidně dělej somatiku celý týden a pak vše jedním klikem nahraj do PC.</p>
+
+        <button id="btnSyncToPc" class="btn full" type="button">🚀 Odeslat vše do PC (přes Tailscale)</button>
+
+        <div class="btn-row" style="margin-top:10px;">
+          <button id="btnMarkSynced" class="btn secondary sm" type="button">🧹 Smazat odeslané z mobilu</button>
+          <button id="btnExportJson" class="btn secondary sm" type="button">📦 Stáhnout zálohu (.json)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Poslední záznamy v mobilu</h2>
+        <div id="pocketHistory"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="bnav-btn active" data-tab="checkin" type="button">
+      <span class="ico">🎡</span><span>Check-in</span>
+    </button>
+    <button class="bnav-btn" data-tab="somatics" type="button">
+      <span class="ico">🦋</span><span>Somatika</span>
+    </button>
+    <button class="bnav-btn" data-tab="sync" type="button">
+      <span class="ico">🔄</span><span>Sync do PC</span>
+      <span id="syncPill" class="sync-pill hidden">0</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
