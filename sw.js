@@ -1,4 +1,4 @@
-const CACHE_NAME = "spill-pocket-v5";
+const CACHE_NAME = "spill-pocket-v6";
 const ASSETS = ["./", "./index.html", "./style.css", "./app.js", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", (e) => {

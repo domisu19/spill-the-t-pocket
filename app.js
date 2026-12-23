@@ -1318,7 +1318,46 @@
     toast("🧹 Mobil vyčištěn – paměť je zase úplně prázdná!");
   });
 
-  // Personal Anchor (loaded privately from PC on sync – NEVER stored in public code!)
+  // Built-in Safe Place Anchor (no sensitive/identifying personal data)
+  const DEFAULT_ANCHOR = {
+    title: "Večer po kolaudaci – kotva hrdosti & bezpečí",
+    video_id: "Pa-sydsLDlg",
+    video_start: 540,
+    steps: [
+      {
+        title: "1/5 · Ticho ve vlastním obýváku",
+        body: "Zavři oči a usaď se do svého zrekonstruovaného obýváku. Kolaudace právě skončila, všichni odešli a v bytě zůstalo tvé vlastní útulné ticho. Nikdo po tobě nic nechce.",
+        dur: 20,
+      },
+      {
+        title: "2/5 · Západ slunce & Aperol Spritz",
+        body: "Za oknem pomalu zapadá slunce a barví pokoj teplým světlem. V ruce cítíš chladnou skleničku s dobrým drinkem. Jsi na dobrém místě – přesně tam, kde máš být.",
+        dur: 20,
+      },
+      {
+        title: "3/5 · Vysněná Sony TV & splněný dětský slib",
+        body: "Před tebou svítí tvoje televize Sony – ta, kterou sis jako malá slíbila, že si jednou koupíš. A teď je tady, skutečná a tvoje. Díváš se na to, co jsi sama vybudovala.",
+        dur: 20,
+      },
+      {
+        title: "4/5 · Kelly & Nelly – Dilemma (9:00)",
+        body: "Na obrazovce zpívá Kelly tvou oblíbenou „Dilemma“ – sálá z ní ohromná radost a spokojenost, a k tomu se přidává vzpomínka na Kelly i Nellyho naživo. Všimni si, jestli se ti koutky rtů samy zvedají do úsměvu.",
+        dur: 22,
+      },
+      {
+        title: "5/5 · Hrdost & konečně se můžu zastavit",
+        body: "Zhluboka se nadechni a nech v těle rozlít tichý, pevný fakt: koupila jsi byt, zrekonstruovala ho, zařídila si to útulně, máš dobrou práci – zvládla jsi to SAMA. Teď se konečně můžeš zastavit a vydechnout.",
+        dur: 24,
+      },
+    ],
+  };
+
+  function getActiveAnchor() {
+    return store.personalAnchor && Array.isArray(store.personalAnchor.steps) && store.personalAnchor.steps.length
+      ? store.personalAnchor
+      : DEFAULT_ANCHOR;
+  }
+
   let pkAnchorTimer = null, pkAnchorRun = false, pkAnchorIdx = 0;
   function stopPocketAnchor() {
     clearInterval(pkAnchorTimer); pkAnchorTimer = null; pkAnchorRun = false;
@@ -1327,13 +1366,7 @@
     $("pocketAnchorBar").style.width = "0%";
   }
   function renderPersonalAnchor() {
-    const a = store.personalAnchor;
-    if (!a || !Array.isArray(a.steps) || !a.steps.length) {
-      $("pocketAnchorEmpty").classList.remove("hidden");
-      $("pocketAnchorContent").classList.add("hidden");
-      $("btnPocketAnchorGuide").classList.add("hidden");
-      return;
-    }
+    const a = getActiveAnchor();
     $("pocketAnchorEmpty").classList.add("hidden");
     $("pocketAnchorContent").classList.remove("hidden");
     $("btnPocketAnchorGuide").classList.remove("hidden");
@@ -1348,7 +1381,7 @@
     }
   }
   function showPocketAnchorStep(idx) {
-    const a = store.personalAnchor;
+    const a = getActiveAnchor();
     if (!pkAnchorRun || !a || !a.steps) return;
     if (idx >= a.steps.length) {
       stopPocketAnchor();
@@ -1383,7 +1416,7 @@
     showPocketAnchorStep(pkAnchorIdx + 1);
   });
   $("btnPocketAnchorPlay").addEventListener("click", () => {
-    const a = store.personalAnchor;
+    const a = getActiveAnchor();
     if (!a || !a.video_id) return;
     const start = Number(a.video_start || 0);
     $("pocketAnchorFrame").src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(a.video_id)}?start=${start}&autoplay=1&rel=0`;
