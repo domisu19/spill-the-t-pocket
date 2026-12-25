@@ -1279,12 +1279,23 @@
     return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   }
 
+  function normalizePcUrl(raw) {
+    let u = String(raw || "").trim().replace(/\s+/g, "").replace(/\/+$/, "");
+    if (!u) return "";
+    if (!/^https?:\/\//i.test(u)) u = "http://" + u;
+    // Tailscale IP:8765 runs local HTTP (not HTTPS) – fix accidental https:// typo automatically
+    u = u.replace(/^https:\/\/(100\.\d+\.\d+\.\d+|127\.0\.0\.1|192\.168\.\d+\.\d+)/i, "http://$1");
+    if (/^http:\/\/\d+\.\d+\.\d+\.\d+$/i.test(u)) u += ":8765";
+    return u;
+  }
+
   function triggerSyncToPc() {
-    const base = ($("pcUrlInput").value.trim() || store.pcUrl || "").replace(/\/+$/, "");
-    if (!base || !/^https?:\/\//i.test(base)) {
-      toast("Vyplň nejdřív adresu tvého PC přes Tailscale v záložce Sync do PC.");
+    const base = normalizePcUrl($("pcUrlInput").value || store.pcUrl || "");
+    if (!base) {
+      toast("Vyplň nejdřív adresu tvého PC přes Tailscale (např. http://100.x.y.z:8765).");
       return;
     }
+    $("pcUrlInput").value = base;
     store.pcUrl = base;
     saveStore();
     const p = pendingData();
@@ -1301,8 +1312,9 @@
       story_ideas: p.story_ideas.map(({ synced, ...rest }) => rest),
     };
     const encoded = toBase64Url(payload);
-    // Navigate directly to local PC Spill the T over Tailscale – works cleanly in iOS Safari even from HTTPS!
-    window.location.href = `${base}/#pocket-sync=${encodeURIComponent(encoded)}`;
+    // Open local PC Spill the T over Tailscale – clean navigation works in iOS Safari even from HTTPS PWA
+    const targetUrl = `${base}/#pocket-sync=${encodeURIComponent(encoded)}`;
+    window.location.assign(targetUrl);
   }
 
   $("btnSyncToPc").addEventListener("click", triggerSyncToPc);
